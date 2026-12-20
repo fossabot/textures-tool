@@ -4,7 +4,6 @@ import { ref } from "vue";
 import { OutputTab } from "./enums/OutputTab";
 import { SettingsTab } from "./enums/SettingsTab";
 import { createId } from "./helpers/createId";
-import { setActive } from "./helpers/setActive";
 import type { Image } from "./interfaces/Image";
 import type { Rip } from "./interfaces/Rip";
 
@@ -34,11 +33,16 @@ export const useStore = defineStore(
         }
       });
       images.value = images.value.filter((image) => image.id !== id);
-      setActiveImage(0);
     };
 
     const setActiveImage = (id: number) => {
-      setActive(id, activeImageId, images);
+      if (images.value.find((item) => item.id === id) !== undefined) {
+        activeImageId.value = id;
+        activeRipId.value =
+          rips.value.find((rip) => rip.image_id === id)?.id ?? null;
+      } else {
+        activeImageId.value = null;
+      }
     };
 
     const addRip = () => {
@@ -58,11 +62,17 @@ export const useStore = defineStore(
 
     const removeRip = (id: number) => {
       rips.value = rips.value.filter((rip) => rip.id !== id);
-      setActiveRip(0);
     };
 
     const setActiveRip = (id: number) => {
-      setActive(id, activeRipId, rips);
+      const rip = rips.value.find((item) => item.id === id);
+
+      if (rip !== undefined) {
+        activeRipId.value = id;
+        activeImageId.value = rip.image_id;
+      } else {
+        activeRipId.value = null;
+      }
     };
 
     return {
