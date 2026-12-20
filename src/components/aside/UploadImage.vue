@@ -6,7 +6,7 @@ import IconButton from "../ui/IconButton.vue";
 
 const store = useStore();
 const loading = ref<boolean>(false);
-const fileInput = ref<HTMLInputElement | null>(null);
+const fileInput = ref<HTMLInputElement>();
 
 const chooseFile = () => {
   loading.value = true;
@@ -35,7 +35,7 @@ const handleFileUpload = (event: Event) => {
         height: 0,
         data,
       });
-    } catch (error) {
+    } catch {
       window.alert("Error during image decoding!");
     } finally {
       loading.value = false;

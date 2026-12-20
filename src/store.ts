@@ -10,8 +10,8 @@ import type { Rip } from "./interfaces/Rip";
 export const useStore = defineStore(
   "textures-tool",
   () => {
-    const activeImageId = ref<number | null>(null);
-    const activeRipId = ref<number | null>(null);
+    const activeImageId = ref<number>();
+    const activeRipId = ref<number>();
 
     const activeOutputTab = ref<OutputTab>(OutputTab.Atlas);
     const activeSettingsTab = ref<SettingsTab>(SettingsTab.Transform);
@@ -23,30 +23,33 @@ export const useStore = defineStore(
       const id = createId(images);
       images.value.push({ id, ...image });
       activeImageId.value = id;
-      activeRipId.value = null;
+      activeRipId.value = undefined;
     };
 
     const removeImage = (id: number) => {
       rips.value.forEach((rip) => {
         if (rip.image_id === id) {
+          if (activeRipId.value === rip.id) {
+            activeRipId.value = undefined;
+          }
           removeRip(rip.id);
         }
       });
       images.value = images.value.filter((image) => image.id !== id);
+      activeImageId.value = undefined;
     };
 
     const setActiveImage = (id: number) => {
       if (images.value.find((item) => item.id === id) !== undefined) {
         activeImageId.value = id;
-        activeRipId.value =
-          rips.value.find((rip) => rip.image_id === id)?.id ?? null;
+        activeRipId.value = rips.value.find((rip) => rip.image_id === id)?.id;
       } else {
-        activeImageId.value = null;
+        activeImageId.value = undefined;
       }
     };
 
     const addRip = () => {
-      if (activeImageId.value === null) {
+      if (activeImageId.value === undefined) {
         window.alert("Cannot add rip without active image.");
         return;
       }
@@ -55,7 +58,7 @@ export const useStore = defineStore(
       rips.value.push({
         id,
         image_id: activeImageId.value,
-        name: "Rip " + id,
+        name: `Rip ${id}`,
       });
       activeRipId.value = id;
     };
@@ -71,26 +74,26 @@ export const useStore = defineStore(
         activeRipId.value = id;
         activeImageId.value = rip.image_id;
       } else {
-        activeRipId.value = null;
+        activeRipId.value = undefined;
       }
     };
 
     return {
-      // active elements
+      // Active elements
       activeImageId,
       activeRipId,
 
-      // active tabs
+      // Active tabs
       activeOutputTab,
       activeSettingsTab,
 
-      // images
+      // Images
       images,
       addImage,
       removeImage,
       setActiveImage,
 
-      // rips
+      // Rips
       rips,
       addRip,
       removeRip,

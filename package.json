@@ -6,7 +6,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "style": "bun check && bun lint --fix && bun fmt",
+    "style": "bun check && bun fmt && bun lint --fix",
     "pre-commit": "bun run style"
   },
   "dependencies": {

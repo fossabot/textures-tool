@@ -39,7 +39,7 @@ const store = useStore();
         <IconButton
           icon="add"
           title="Add rip"
-          :disabled="store.activeImageId === null"
+          :disabled="store.activeImageId === undefined"
           @click="store.addRip()"
         />
       </AsideHeader>
