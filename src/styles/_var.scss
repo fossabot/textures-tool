@@ -1,0 +1,19 @@
+$font-base: var(--font-base);
+
+$color-text: #222;
+$color-bg: white;
+$color-gray: #c4c4c4;
+$color-gray-light: #dfdfdf;
+$color-gray-dark: #666;
+$color-bg-gradient: linear-gradient(0deg, $color-bg 10%, $color-gray 100%);
+
+$spacing: 1.5rem;
+
+$menu-width: 240px;
+$header-height: 74px;
+$footer-height: 18px;
+
+$break-point-medium: 1320px;
+$break-point: 1020px;
+$break-point-small: 720px;
+$break-point-vsmall: 520px;

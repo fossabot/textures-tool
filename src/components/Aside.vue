@@ -1,0 +1,78 @@
+<script setup lang="ts">
+import { useStore } from "../store";
+import AsideHeader from "./aside/AsideHeader.vue";
+import AsideItem from "./aside/AsideItem.vue";
+import ExportButton from "./aside/ExportButton.vue";
+import ImportButton from "./aside/ImportButton.vue";
+import Logo from "./aside/Logo.vue";
+import UploadImage from "./aside/UploadImage.vue";
+import IconButton from "./ui/IconButton.vue";
+
+const store = useStore();
+</script>
+
+<template>
+  <div class="aside">
+    <Logo title="Textures Tool" />
+    <div class="aside__buttons">
+      <div>
+        <IconButton icon="undo" title="Undo" disabled />
+        <IconButton icon="rendo" title="Rendo" disabled />
+      </div>
+      <div>
+        <ImportButton />
+        <ExportButton />
+      </div>
+    </div>
+    <div class="aside__body">
+      <AsideHeader name="Images">
+        <UploadImage />
+      </AsideHeader>
+      <AsideItem
+        v-for="image in store.images"
+        :name="image.name"
+        :active="image.id === store.activeImageId"
+        :activeFunc="() => store.setActiveImage(image.id)"
+        :removeFunc="() => store.removeImage(image.id)"
+      />
+      <AsideHeader name="Rips">
+        <IconButton
+          icon="add"
+          title="Add rip"
+          :disabled="store.activeImageId === null"
+          @click="store.addRip()"
+        />
+      </AsideHeader>
+      <AsideItem
+        v-for="rip in store.rips"
+        :name="rip.name"
+        :active="rip.id === store.activeRipId"
+        :activeFunc="() => store.setActiveRip(rip.id)"
+        :removeFunc="() => store.removeRip(rip.id)"
+      />
+    </div>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+@use "../styles/var";
+
+.aside {
+  height: 100%;
+  overflow-x: auto;
+
+  &__buttons {
+    display: flex;
+    justify-content: space-between;
+    top: 0;
+    position: sticky;
+    background: var.$color-bg;
+    padding: 1rem var.$spacing;
+  }
+
+  &__body {
+    padding: var.$spacing;
+    padding-top: 0;
+  }
+}
+</style>
