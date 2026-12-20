@@ -3,6 +3,8 @@ import IconButton from "../ui/IconButton.vue";
 
 const { name, active, activeFunc, removeFunc } = defineProps<{
   name: string;
+  width: number;
+  height: number;
   active: boolean;
   activeFunc: () => void;
   removeFunc: () => void;
@@ -14,10 +16,11 @@ const { name, active, activeFunc, removeFunc } = defineProps<{
     @click="activeFunc"
     class="aside-item"
     :class="{ 'aside-item--active': active }"
+    :title="name"
   >
     <div>
       <div class="aside-item__name">{{ name }}</div>
-      <small>200 x 200</small>
+      <small>{{ width }} x {{ height }}</small>
     </div>
     <div>
       <IconButton icon="remove" title="Remove" @click="removeFunc" />
@@ -46,6 +49,7 @@ const { name, active, activeFunc, removeFunc } = defineProps<{
   }
 
   &__name {
+    width: 140px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

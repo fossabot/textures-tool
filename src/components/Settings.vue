@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { SettingsTab } from "../enums/SettingsTab";
 import { useStore } from "../store";
-import PanelHeader from "./layout/PanelHeader.vue";
+import Panel from "./layout/Panel.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
 
@@ -28,8 +28,8 @@ const tabs = [
 </script>
 
 <template>
-  <div class="settings">
-    <PanelHeader>
+  <Panel>
+    <template #header>
       <span>Settings</span>
       <Tabs name="Setting tab">
         <TabsButton
@@ -39,6 +39,6 @@ const tabs = [
           :onClick="() => (store.activeSettingsTab = tab.id)"
         />
       </Tabs>
-    </PanelHeader>
-  </div>
+    </template>
+  </Panel>
 </template>

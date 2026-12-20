@@ -59,6 +59,8 @@ export const useStore = defineStore(
         id,
         image_id: activeImageId.value,
         name: `Rip ${id}`,
+        height: 256,
+        width: 256,
       });
       activeRipId.value = id;
     };

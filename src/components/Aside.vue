@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { chooseImagesToUpload } from "../scripts/imageUpload";
 import { useStore } from "../store";
 import AsideHeader from "./aside/AsideHeader.vue";
 import AsideItem from "./aside/AsideItem.vue";
 import ExportButton from "./aside/ExportButton.vue";
 import ImportButton from "./aside/ImportButton.vue";
 import Logo from "./aside/Logo.vue";
-import UploadImage from "./aside/UploadImage.vue";
 import IconButton from "./ui/IconButton.vue";
 
 const store = useStore();
@@ -26,11 +26,17 @@ const store = useStore();
     </div>
     <div class="aside__body">
       <AsideHeader name="Images">
-        <UploadImage />
+        <IconButton
+          icon="add"
+          title="Upload images"
+          @click="chooseImagesToUpload"
+        />
       </AsideHeader>
       <AsideItem
         v-for="image in store.images"
         :name="image.name"
+        :height="image.height"
+        :width="image.width"
         :active="image.id === store.activeImageId"
         :activeFunc="() => store.setActiveImage(image.id)"
         :removeFunc="() => store.removeImage(image.id)"
@@ -46,6 +52,8 @@ const store = useStore();
       <AsideItem
         v-for="rip in store.rips"
         :name="rip.name"
+        :height="rip.height"
+        :width="rip.width"
         :active="rip.id === store.activeRipId"
         :activeFunc="() => store.setActiveRip(rip.id)"
         :removeFunc="() => store.removeRip(rip.id)"

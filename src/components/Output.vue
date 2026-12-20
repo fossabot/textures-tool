@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { OutputTab } from "../enums/OutputTab";
 import { useStore } from "../store";
-import PanelHeader from "./layout/PanelHeader.vue";
+import Panel from "./layout/Panel.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
 
@@ -24,8 +24,8 @@ const tabs = [
 </script>
 
 <template>
-  <div class="output">
-    <PanelHeader>
+  <Panel>
+    <template #header>
       <span>Output</span>
       <Tabs name="Select view">
         <TabsButton
@@ -35,6 +35,19 @@ const tabs = [
           :onClick="() => (store.activeOutputTab = tab.id)"
         />
       </Tabs>
-    </PanelHeader>
-  </div>
+    </template>
+
+    <div class="output__body"></div>
+  </Panel>
 </template>
+
+<style lang="scss" scoped>
+@use "../styles/var";
+
+.output {
+  &__body {
+    height: 100%;
+    background: var.$color-gray;
+  }
+}
+</style>
