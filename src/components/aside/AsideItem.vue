@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import IconButton from "../ui/IconButton.vue";
 
-const { name, active, activeFunc, removeFunc } = defineProps<{
+defineProps<{
   name: string;
   width: number;
   height: number;
@@ -22,9 +22,7 @@ const { name, active, activeFunc, removeFunc } = defineProps<{
       <div class="aside-item__name">{{ name }}</div>
       <small>{{ width }} x {{ height }}</small>
     </div>
-    <div>
-      <IconButton icon="remove" title="Remove" @click="removeFunc" />
-    </div>
+    <IconButton icon="remove" title="Remove" @click="removeFunc" />
   </div>
 </template>
 

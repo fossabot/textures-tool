@@ -2,24 +2,13 @@
 import { SettingsTab } from "../enums/SettingsTab";
 import { useStore } from "../store";
 import Panel from "./layout/Panel.vue";
+import Input from "./settings/Input.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
 
 const store = useStore();
 
 const tabs = [
-  {
-    name: "Transform",
-    id: SettingsTab.Transform,
-  },
-  {
-    name: "Colors",
-    id: SettingsTab.Colors,
-  },
-  {
-    name: "Seamless",
-    id: SettingsTab.Seamless,
-  },
   {
     name: "Atlas",
     id: SettingsTab.Atlas,
@@ -40,5 +29,28 @@ const tabs = [
         />
       </Tabs>
     </template>
+
+    <div
+      v-if="store.activeSettingsTab === SettingsTab.Atlas"
+      class="settings__body"
+    >
+      <Input
+        name="atlasPadding"
+        label="Padding"
+        suffix="px"
+        min="0"
+        max="9999"
+      />
+    </div>
   </Panel>
 </template>
+
+<style lang="scss" scoped>
+@use "../styles/var";
+
+.settings {
+  &__body {
+    padding: var.$spacing;
+  }
+}
+</style>

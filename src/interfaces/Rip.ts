@@ -1,6 +1,6 @@
 export interface Rip {
   id: number;
-  image_id: number;
+  imageId: number;
   name: string;
   height: number;
   width: number;

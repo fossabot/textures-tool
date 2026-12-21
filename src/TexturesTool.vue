@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import Aside from "./components/Aside.vue";
-import Input from "./components/Input.vue";
+import InputPanel from "./components/InputPanel.vue";
 import Container from "./components/layout/Container.vue";
-import Output from "./components/Output.vue";
-import Settings from "./components/Settings.vue";
+import OutputPanel from "./components/OutputPanel.vue";
+import SettingsPanel from "./components/SettingsPanel.vue";
 import { installPinia } from "./pinia";
-import { fileDropped } from "./scripts/imageUpload";
+import { fileDropped } from "./scripts/addImage";
 
 installPinia();
 </script>
@@ -16,13 +16,13 @@ installPinia();
       <Aside />
     </template>
     <template #input>
-      <Input />
+      <InputPanel />
     </template>
     <template #output>
-      <Output />
+      <OutputPanel />
     </template>
     <template #settings>
-      <Settings />
+      <SettingsPanel />
     </template>
   </Container>
   <div id="temp-elements" style="display: none"></div>

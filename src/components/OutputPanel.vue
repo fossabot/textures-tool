@@ -2,6 +2,8 @@
 import { OutputTab } from "../enums/OutputTab";
 import { useStore } from "../store";
 import Panel from "./layout/Panel.vue";
+import Empty from "./ui/Empty.vue";
+import Key from "./ui/Key.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
 
@@ -37,7 +39,11 @@ const tabs = [
       </Tabs>
     </template>
 
-    <div class="output__body"></div>
+    <Empty v-if="store.images.length <= 0">Add image first.</Empty>
+    <Empty v-else-if="store.rips.length <= 0">
+      Add first rip using <Key>+</Key> button on the left.
+    </Empty>
+    <div v-else class="output__body">Here will be rips</div>
   </Panel>
 </template>
 
@@ -47,7 +53,9 @@ const tabs = [
 .output {
   &__body {
     height: 100%;
-    background: var.$color-gray;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 </style>

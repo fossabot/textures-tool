@@ -1,9 +1,5 @@
 <script lang="ts" setup>
-const {
-  icon,
-  title,
-  disabled = false,
-} = defineProps<{
+const { disabled = false } = defineProps<{
   icon: string;
   title: string;
   disabled?: boolean;
@@ -22,8 +18,8 @@ const {
 .icon-button {
   background: none;
   border: none;
-  height: 1.75rem;
-  width: 1.75rem;
+  height: 2.1em;
+  width: 2.1em;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -42,8 +38,8 @@ const {
   }
 
   img {
-    height: 1.5rem;
-    width: 1.5rem;
+    height: 1.9em;
+    width: 1.9em;
   }
 }
 </style>

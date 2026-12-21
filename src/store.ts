@@ -14,41 +14,42 @@ export const useStore = defineStore(
     const activeRipId = ref<number>();
 
     const activeOutputTab = ref<OutputTab>(OutputTab.Atlas);
-    const activeSettingsTab = ref<SettingsTab>(SettingsTab.Transform);
+    const activeSettingsTab = ref<SettingsTab>(SettingsTab.Atlas);
 
     const images = ref<Image[]>([]);
     const rips = ref<Rip[]>([]);
 
-    const addImage = (image: Omit<Image, "id">) => {
+    const addImage = (image: Omit<Image, "id">): void => {
       const id = createId(images);
       images.value.push({ id, ...image });
       activeImageId.value = id;
       activeRipId.value = undefined;
     };
 
-    const removeImage = (id: number) => {
-      rips.value.forEach((rip) => {
-        if (rip.image_id === id) {
-          if (activeRipId.value === rip.id) {
-            activeRipId.value = undefined;
-          }
-          removeRip(rip.id);
+    const removeImage = (id: number): void => {
+      for (const rip of rips.value) {
+        if (rip.imageId !== id) {
+          continue;
         }
-      });
+        if (activeRipId.value === rip.id) {
+          activeRipId.value = undefined;
+        }
+        removeRip(rip.id);
+      }
       images.value = images.value.filter((image) => image.id !== id);
       activeImageId.value = undefined;
     };
 
-    const setActiveImage = (id: number) => {
+    const setActiveImage = (id: number): void => {
       if (images.value.find((item) => item.id === id) !== undefined) {
         activeImageId.value = id;
-        activeRipId.value = rips.value.find((rip) => rip.image_id === id)?.id;
+        activeRipId.value = rips.value.find((rip) => rip.imageId === id)?.id;
       } else {
         activeImageId.value = undefined;
       }
     };
 
-    const addRip = () => {
+    const addRip = (): void => {
       if (activeImageId.value === undefined) {
         window.alert("Cannot add rip without active image.");
         return;
@@ -57,7 +58,7 @@ export const useStore = defineStore(
       const id = createId(rips);
       rips.value.push({
         id,
-        image_id: activeImageId.value,
+        imageId: activeImageId.value,
         name: `Rip ${id}`,
         height: 256,
         width: 256,
@@ -65,16 +66,16 @@ export const useStore = defineStore(
       activeRipId.value = id;
     };
 
-    const removeRip = (id: number) => {
+    const removeRip = (id: number): void => {
       rips.value = rips.value.filter((rip) => rip.id !== id);
     };
 
-    const setActiveRip = (id: number) => {
+    const setActiveRip = (id: number): void => {
       const rip = rips.value.find((item) => item.id === id);
 
       if (rip !== undefined) {
         activeRipId.value = id;
-        activeImageId.value = rip.image_id;
+        activeImageId.value = rip.imageId;
       } else {
         activeRipId.value = undefined;
       }

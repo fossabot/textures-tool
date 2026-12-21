@@ -1,3 +1,4 @@
+import { createVirtualInput } from "../helpers/virtualInput";
 import { useStore } from "../store";
 
 const AcceptedTypes = [
@@ -11,31 +12,32 @@ const AcceptedTypes = [
   "image/svg+xml",
 ];
 
-export const chooseImagesToUpload = () => {
-  const handleFileUpload = (event: Event) => {
+export const addImage = (): void => {
+  const handleFileUpload = (event: Event): void => {
     const input = event.target as HTMLInputElement;
-    const files = Array.from(input.files ?? []);
 
-    files.forEach(addFile);
+    for (const file of Array.from(input.files ?? [])) {
+      processFile(file);
+    }
+
     input.remove();
   };
 
-  const input = document.createElement("input");
-  input.type = "file";
+  const input = createVirtualInput(true);
   input.accept = AcceptedTypes.join(",");
-  input.multiple = true;
   input.onchange = handleFileUpload;
-  const mount = document.querySelector("#temp-elements");
-  mount?.appendChild(input);
   input.click();
 };
 
-export const fileDropped = (event: DragEvent) => {
+export const fileDropped = (event: DragEvent): void => {
   const droppedFiles = event?.dataTransfer?.files ?? [];
-  [...droppedFiles].forEach(addFile);
+
+  for (const file of [...droppedFiles]) {
+    processFile(file);
+  }
 };
 
-const addFile = (file: File) => {
+const processFile = (file: File): void => {
   // File validation (TODO)
   if (AcceptedTypes.findIndex((type) => type === file.type) === -1) {
     window.alert(`${file.name} format is not supported!`);
@@ -45,7 +47,7 @@ const addFile = (file: File) => {
   const store = useStore();
   const reader = new FileReader();
 
-  reader.onload = () => {
+  reader.onload = (): void => {
     try {
       store.addImage({
         name: file.name ?? "image",
@@ -60,7 +62,7 @@ const addFile = (file: File) => {
     }
   };
 
-  reader.onerror = () => {
+  reader.onerror = (): void => {
     window.alert(`Error reading file: ${file.name}`);
   };
 

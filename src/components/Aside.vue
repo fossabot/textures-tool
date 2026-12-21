@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { chooseImagesToUpload } from "../scripts/imageUpload";
+import { addImage } from "../scripts/addImage";
+import { exportProject, importProject } from "../scripts/project";
 import { useStore } from "../store";
 import AsideHeader from "./aside/AsideHeader.vue";
 import AsideItem from "./aside/AsideItem.vue";
-import ExportButton from "./aside/ExportButton.vue";
-import ImportButton from "./aside/ImportButton.vue";
 import Logo from "./aside/Logo.vue";
 import IconButton from "./ui/IconButton.vue";
 
@@ -20,17 +19,21 @@ const store = useStore();
         <IconButton icon="rendo" title="Rendo" disabled />
       </div>
       <div>
-        <ImportButton />
-        <ExportButton />
+        <IconButton
+          icon="load"
+          title="Load project from file"
+          @click="importProject"
+        />
+        <IconButton
+          icon="save"
+          title="Save project to file"
+          @click="exportProject"
+        />
       </div>
     </div>
     <div class="aside__body">
       <AsideHeader name="Images">
-        <IconButton
-          icon="add"
-          title="Upload images"
-          @click="chooseImagesToUpload"
-        />
+        <IconButton icon="add" title="Add image" @click="addImage" />
       </AsideHeader>
       <AsideItem
         v-for="image in store.images"

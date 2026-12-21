@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const { name } = defineProps<{
+defineProps<{
   name: string;
 }>();
 </script>
