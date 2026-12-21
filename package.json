@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "pinia": "^4.1.1",
     "pinia-plugin-persistedstate": "^4.7.1",
     "sass-embedded": "^1.109.0",
