@@ -16,6 +16,9 @@ export const useStore = defineStore(
     const activeOutputTab = ref<OutputTab>(OutputTab.Atlas);
     const activeSettingsTab = ref<SettingsTab>(SettingsTab.Atlas);
 
+    const inputPanelZoom = ref<number>(1);
+    const outputPanelZoom = ref<number>(1);
+
     const images = ref<Image[]>([]);
     const rips = ref<Rip[]>([]);
 
@@ -89,6 +92,10 @@ export const useStore = defineStore(
       // Active tabs
       activeOutputTab,
       activeSettingsTab,
+
+      // Canvas options
+      inputPanelZoom,
+      outputPanelZoom,
 
       // Images
       images,

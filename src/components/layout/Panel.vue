@@ -6,6 +6,9 @@
     <div class="panel__body">
       <slot />
     </div>
+    <div class="panel__footer">
+      <slot name="footer" />
+    </div>
   </div>
 </template>
 
@@ -15,7 +18,7 @@
 .panel {
   height: 100%;
   display: grid;
-  grid-template-rows: 2rem 1fr;
+  grid-template-rows: 2rem 1fr 1rem;
 
   &__header {
     position: sticky;
@@ -27,6 +30,12 @@
 
   &__body {
     overflow-y: auto;
+  }
+
+  &__footer {
+    color: var.$color-gray-dark;
+    font-size: small;
+    padding: 0 0.5rem;
   }
 }
 </style>

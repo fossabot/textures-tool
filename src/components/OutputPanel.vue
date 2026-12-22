@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { OutputTab } from "../enums/OutputTab";
 import { useStore } from "../store";
+import OutputCanvas from "./canvas/OutputCanvas.vue";
 import Panel from "./layout/Panel.vue";
 import Empty from "./ui/Empty.vue";
 import Key from "./ui/Key.vue";
 import Tabs from "./ui/Tabs.vue";
 import TabsButton from "./ui/TabsButton.vue";
-
-const store = useStore();
 
 const tabs = [
   {
@@ -23,10 +22,17 @@ const tabs = [
     id: OutputTab.Three,
   },
 ];
+
+const store = useStore();
+
+const onScroll = (event: WheelEvent) => {
+  const zoom = store.outputPanelZoom * Math.exp(-event.deltaY * 0.001);
+  store.outputPanelZoom = Math.max(0.1, Math.min(5, zoom));
+};
 </script>
 
 <template>
-  <Panel>
+  <Panel @wheel="onScroll">
     <template #header>
       <span>Output</span>
       <Tabs name="Select view">
@@ -43,7 +49,13 @@ const tabs = [
     <Empty v-else-if="store.rips.length <= 0">
       Add first rip using <Key>+</Key> button on the left.
     </Empty>
-    <div v-else class="output__body">Here will be rips</div>
+    <div v-else class="output__body">
+      <OutputCanvas />
+    </div>
+
+    <template #footer>
+      <div>Zoom: {{ (store.outputPanelZoom * 100).toFixed(0) }}%</div>
+    </template>
   </Panel>
 </template>
 
