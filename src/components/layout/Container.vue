@@ -19,6 +19,7 @@
 @use "../../styles/var";
 
 .container {
+  user-select: none;
   background: var.$color-gray-light;
   height: 100%;
   gap: 1px;

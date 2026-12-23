@@ -49,14 +49,27 @@ const processFile = (file: File): void => {
 
   reader.onload = (): void => {
     try {
-      store.addImage({
-        name: file.name ?? "image",
-        type: file.type,
-        size: file.size,
-        width: 0,
-        height: 0,
-        data: String(reader.result),
-      });
+      const data = String(reader.result);
+      const img = new Image();
+
+      img.onload = (): void => {
+        const lastImage = store.images.findLast(() => true);
+
+        store.addImage({
+          name: file.name ?? "image",
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+          x: 64,
+          y: (lastImage?.y ?? 0) + (lastImage?.height ?? 0) + 64,
+          data,
+        });
+      };
+
+      img.onerror = (): void => {
+        window.alert(`Error decoding image: ${file.name}`);
+      };
+
+      img.src = data;
     } catch {
       window.alert(`Error decoding image: ${file.name}`);
     }

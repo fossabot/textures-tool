@@ -1,19 +1,47 @@
 <script lang="ts" setup>
-import { ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 
-import { gridPattern } from "../../scripts/canvas/gridPattern";
+import type { CanvasImage } from "../../interfaces/Image";
+import { drawGridPattern } from "../../scripts/canvas/drawGridPattern";
 import { useStore } from "../../store";
 import Canvas from "./Canvas.vue";
 
 const store = useStore();
 
 const canvas = ref<InstanceType<typeof Canvas>>();
+const images = ref<CanvasImage[]>([]);
 
 const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
-  const pattern = gridPattern(ctx, store.inputPanelZoom);
-  ctx.fillStyle = pattern;
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  drawGridPattern(ctx);
+
+  for (const image of images.value) {
+    ctx.drawImage(image.element, image.x, image.y);
+  }
 };
+
+const loadImages = async (): Promise<void> => {
+  images.value = [];
+
+  for (const image of store.images) {
+    const element = new Image();
+    element.src = image.data;
+    await element.decode();
+
+    images.value.push({
+      element,
+      x: image.x,
+      y: image.y,
+    });
+  }
+
+  canvas.value?.render();
+};
+
+onMounted(() => loadImages());
+watch(
+  () => store.images.length,
+  () => loadImages(),
+);
 
 watch(
   () => store.inputPanelZoom,
@@ -22,5 +50,5 @@ watch(
 </script>
 
 <template>
-  <Canvas ref="canvas" :draw="draw" />
+  <Canvas ref="canvas" :draw="draw" :zoom="store.inputPanelZoom" />
 </template>

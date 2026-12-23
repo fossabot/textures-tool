@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref, watch } from "vue";
 
-import { gridPattern } from "../../scripts/canvas/gridPattern";
+import { drawGridPattern } from "../../scripts/canvas/drawGridPattern";
 import { useStore } from "../../store";
 import Canvas from "./Canvas.vue";
 
@@ -10,9 +10,7 @@ const store = useStore();
 const canvas = ref<InstanceType<typeof Canvas>>();
 
 const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
-  const pattern = gridPattern(ctx, store.outputPanelZoom);
-  ctx.fillStyle = pattern;
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  drawGridPattern(ctx);
 };
 
 watch(
@@ -22,5 +20,5 @@ watch(
 </script>
 
 <template>
-  <Canvas ref="canvas" :draw="draw" />
+  <Canvas ref="canvas" :draw="draw" :zoom="store.outputPanelZoom" />
 </template>

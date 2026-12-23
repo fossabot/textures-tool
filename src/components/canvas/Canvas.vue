@@ -3,9 +3,15 @@ import { onMounted, onUnmounted, ref } from "vue";
 
 import { resizeCanvas } from "../../scripts/canvas/resizeCanvas";
 
-const props = defineProps<{
-  draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
-}>();
+const props = withDefaults(
+  defineProps<{
+    draw: (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => void;
+    zoom?: number;
+  }>(),
+  {
+    zoom: 1,
+  },
+);
 
 const container = ref<HTMLElement>();
 const canvas = ref<HTMLCanvasElement>();
@@ -18,7 +24,19 @@ const render = () => {
     return;
   }
 
+  // Resize camvas to container size
   resizeCanvas(container.value, canvas.value, ctx);
+
+  // Reset transform
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+  // Clear canvas
+  ctx.clearRect(0, 0, canvas.value.width, canvas.value.height);
+
+  // Apply zoom
+  ctx.scale(props.zoom, props.zoom);
+
+  // Draw everything
   props.draw(canvas.value, ctx);
 };
 
@@ -28,6 +46,7 @@ onMounted(() => {
   }
 
   ctx = canvas.value.getContext("2d");
+
   if (!ctx) {
     return;
   }
